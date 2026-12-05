@@ -6,7 +6,7 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
-## [0.3.0] - not yet released
+## [0.3.0] - 2026-12-06
 
 First public preview.
 

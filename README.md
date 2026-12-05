@@ -52,8 +52,8 @@ The program's messages are currently in Indonesian. Details: [Installation](docs
 
 | Platform | Package | Tested |
 |---|---|---|
-| macOS (Apple silicon) | `darwin-arm64` | installer, end-to-end against a test server, live server with the Claude desktop app |
-| Linux arm64 (Ubuntu 24.04) | `linux-arm64` | unit tests, end-to-end against a test server, updating; in a container |
+| macOS (Apple silicon) | `darwin-arm64` | installer, end-to-end against a test server, live server with the Claude desktop app, updating from this repository |
+| Linux arm64 (Ubuntu 24.04) | `linux-arm64` | unit tests, end-to-end against a test server, installing the published zip, updating from this repository; in a container |
 | Linux x86-64 | `linux-amd64` | **not yet** |
 | Windows x86-64 | `windows-amd64` | **not yet** (builds only) |
 | macOS (Intel) | `darwin-amd64` | **not yet** (builds only) |
