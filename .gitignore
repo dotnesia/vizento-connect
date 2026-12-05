@@ -1,0 +1,25 @@
+# Programs and archives belong in GitHub Releases, not in the history
+vizento-connect
+vizento-connect-*
+*.zip
+*.exe
+update.json
+SHA256SUMS
+upload/
+
+# Never commit keys, sign-ins or local settings
+*.key
+*.pem
+.env*
+session.json
+access.json
+config.toml
+.mcp.json
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
