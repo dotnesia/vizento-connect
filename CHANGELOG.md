@@ -6,6 +6,33 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.4.2] - 2026-12-07
+
+### Added
+- `sessions`: lists the copies of Connect running on this computer (the server of each Claude or Codex session, and the waiters) with their age, the application that started each, which one is the reader of messages, and which started before the program on disk was replaced ("LAMA": it still runs the earlier version, and a session only reads its tools when it starts, so it must be reopened). `sessions stop <pid>` ends one of them (only copies of this program); `sessions stop --lama` ends the old waiters. `sessions server` lists the bot's sign-ins at the server, `--cabut <id>` revokes one, `--cabut-lainnya --ya` all the others. Not on Windows yet.
+- `status` and `doctor` warn when processes are older than the program on disk, and where to look.
+- Task givers by hand. Being allowed ("Vizento Allow `@Billy`") only lets a person reach the session: their messages are information, never tasks, and only the account that connected the group could give tasks. `connect_allow` now takes `task: true` ("Vizento Allow `@Billy` Task" in a session): that person's messages are tasks in that group too (work mode must be on, `connect_auto`), in that group only, typed by the user in the session and never by a chat message. `connect_revoke` with `task: true` takes back only that right; taking the person off the group takes it with them. A task from such a person carries `delegated="yes"`: their "yes" never approves a commit, release, deletion or anything that leaves the computer; the session asks its own user for those.
+
+## [0.4.1] - 2026-12-06
+
+### Added
+- Installing with one line: `get.sh` (macOS and Linux) and `get.ps1` (Windows, not yet tested there) are part of the release. They download the program for this system, check its SHA-256 against `SHA256SUMS` of the same release, and run `vizento-connect install`. Nothing is installed when the check fails, and an installed version that is newer is left alone (`VIZENTO_CONNECT_FORCE=1` overrides).
+- At the end of `install` the program offers to sign in to the bot account (opens the sign-in page; you type the code and password yourself). `install --login` does it without asking, `--no-login` skips it; with no terminal (a pipe, a script) it does not ask. Installing again never asks when already signed in.
+- `install` makes a short command, `~/.local/bin/vizento-connect` (a link to the installed program; macOS and Linux), unless that name is already something else. `uninstall` removes only that link.
+- `install` ends with the three phrases to type next; `status` lists what is still missing ("Yang belum": sign-in, a reading session, a connected group).
+- `connect`: pairs the project in the current folder with a Vizento group from the terminal, with the same checks as "Vizento Connect" in a session and no model: asks for the account and its confirmation, a new or an existing group, shows the code and waits for it (`--baru`, `--grup N`, `--judul`, `--rute`, `--proyek`). The route defaults to the folder's name, as a Claude session would choose; for Codex, give `--rute` as in its config.
+- `doctor`: checks the whole setup in one go (registered in Claude and Codex, signed in, server reachable, reader, groups, update) and says how to fix each failure. It changes nothing; exit code 1 when something failed.
+- `SHA256SUMS` now also lists the bare programs and the two scripts, not only the zip files.
+
+- `login --token <token>` (or `VIZENTO_TOKEN`, or `--token -` to type it) and `install --token <token>`: sign in with a bot token made in the Vizento app (Settings, Bot tokens), with no code and no browser. The token is kept (`token.json`, mode 0600); when the sign-in ends, a new one is made from it by itself, so the bot does not have to sign in again until the token is revoked or runs out. `logout` forgets the token on this computer; revoke it in the app to end it everywhere. `--server <url>` for another server.
+- Files and screenshots, both ways. A file in a chat message (not in an end-to-end encrypted chat) is saved in `inbox/` under the channel folder (mode 0600, at most 25 MB, kept a day and at most 200 MB in all) and the session is told where: `attachment_path`, `attachment_name`, `attachment_mime` in the message and the path in its text. A file that cannot be taken is said so (`attachment_error`) and the message still arrives. The `reply` tool takes `files`: whole paths of up to four files (25 MB each), each sent as a message of its own, the words with the first; the text may then be empty. Files in the folders of the sign-in and keys of this computer (`.ssh`, `.aws`, `.claude`, this program's own folders and the like), and files named like `.env`, `*.pem` or `id_rsa`, are never sent; the session is told never to send a file on its own, only when the message it answers explicitly asks for a file or a screenshot (or its user does), and every file sent is written to the log. Not yet tried against the live server or on a real session.
+
+### Changed
+- Signing in asks the server to keep the bot's sign-in alive while it is used (`persistent`). A server that supports it (the API with `AUTH_PERSISTENT_MAX_DAYS`, default 365) moves the end of the sign-in on at every renewal, so a bot that runs does not have to sign in every 30 days; it ends only after 30 days without being used, or a year after it was made. `status` and the warnings now use the end date the server reports; against a server that does not say, the old 30-day rule applies. Bots already signed in keep their old sign-in until they sign in once more.
+
+### Fixed
+- The group was told "connected with project «codex»" after the code was sent: that was the route (a tool's name, or a short code), not the project. It now names the project, the folder the session works in. A pairing made before this keeps showing its route. Routes themselves are unchanged.
+
 ## [0.4.0] - 2026-12-06
 
 Reliability, efficiency and a few new commands. Update with `Vizento Update`, then reopen the sessions.
@@ -54,7 +81,7 @@ Reliability, efficiency and a few new commands. Update with `Vizento Update`, th
 ### Security
 - A `#project` tag from somebody allowed in one group could send their message to another project's session. It now counts only where that person may choose the route.
 - Revoking the account that connected a group (`Vizento Revoke`, `access remove`) now ends its tasks, and nobody takes its place as owner until the group is connected again with a code.
-- Allowing or removing a member by a name that is really someone's @username, email or phone number could act on the wrong person. Those are now only looked up, and the answer says who was matched and how.
+- Allowing or removing a member by a name that is really someone's `@username`, email or phone number could act on the wrong person. Those are now only looked up, and the answer says who was matched and how.
 - Messages waiting in the queue kept their permission after it was taken back. Access is asked again when they are taken, and the task mark is dropped where work mode is off.
 - Message text that imitates a `<channel>` tag is defused, and every line of a quote is marked.
 
