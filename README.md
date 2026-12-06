@@ -14,7 +14,9 @@
 - **Progress as reactions** on your message: 👀 received, ⏳ working, ✅ done.
 - **Several projects, one bot account.** Each project session takes its own group.
 - **Optional work mode.** Your messages in a chosen group become tasks to carry out.
-- **Signed updates**, installed only when you ask (automatic updating is opt-in).
+- **Messages are not lost.** A message waits on your computer until a session has it; if the session dies first, it is given again, marked `redelivered`.
+- **Signed updates**, installed only when you ask (automatic updating is opt-in), with rollback.
+- **Terminal commands:** `status`, `login`, `logout`, `uninstall`. See [Usage](docs/usage.md#terminal-commands).
 
 ## How it works
 
@@ -26,9 +28,10 @@ Vizento Connect signs in as a separate bot account and speaks the same API the V
 
 ## Requirements
 
-- [Claude Code](https://code.claude.com/docs/en/setup) (the `claude` command) and/or Codex (ChatGPT desktop app or Codex CLI).
-- A Vizento account used **only for the bot**, not your personal one.
+- [Claude Code](https://code.claude.com/docs/en/setup) (the `claude` command) and/or Codex (ChatGPT desktop app or Codex CLI). On macOS the installer can also use the program inside the Claude desktop app when there is no `claude` command (an undocumented location, a last resort).
+- A Vizento account used **only for the bot**, not your personal one, and a separate bot account for each computer.
 - A computer that stays on, with the session open, while you want answers.
+- The bot's sign-in lasts 30 days (the server's rule); `vizento-connect status` shows when, and you sign in again before then.
 
 ## Quick start
 
@@ -61,7 +64,7 @@ The program's messages are currently in Indonesian. Details: [Installation](docs
 | Client | Tested |
 |---|---|
 | Claude desktop app (Code tab) | live use on macOS |
-| Claude Code CLI | with a local stand-in model, queue mode; channel mode with a simulated parent process only |
+| Claude Code CLI | with a local stand-in model, queue mode; channel mode with a simulated parent process only. **Not yet** with the real `claude` command |
 | Codex CLI | with a local stand-in model; `codex exec` needs tools allowed first, see [Usage](docs/usage.md#codex-cli) |
 | Codex in the ChatGPT desktop app | **not yet** with this program |
 

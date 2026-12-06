@@ -54,7 +54,7 @@ Reliability, efficiency and a few new commands. Update with `Vizento Update`, th
 ### Security
 - A `#project` tag from somebody allowed in one group could send their message to another project's session. It now counts only where that person may choose the route.
 - Revoking the account that connected a group (`Vizento Revoke`, `access remove`) now ends its tasks, and nobody takes its place as owner until the group is connected again with a code.
-- Allowing or removing a member by a name that is really someone's @username, e-mail or phone number could act on the wrong person. Those are now only looked up, and the answer says who was matched and how.
+- Allowing or removing a member by a name that is really someone's @username, email or phone number could act on the wrong person. Those are now only looked up, and the answer says who was matched and how.
 - Messages waiting in the queue kept their permission after it was taken back. Access is asked again when they are taken, and the task mark is dropped where work mode is off.
 - Message text that imitates a `<channel>` tag is defused, and every line of a quote is marked.
 
@@ -63,9 +63,13 @@ Reliability, efficiency and a few new commands. Update with `Vizento Update`, th
 - Moving from the published 0.3.0 to this version, with both running at once, an update with a test key, and a rollback: every message was given exactly once.
 - Windows and Linux builds compile and pass `go vet`.
 
+### Documentation
+- Installation, usage, updates, troubleshooting and security pages now cover the new commands, the 30-day sign-in, waiting messages, the macOS desktop-app fallback, one bot account per computer, and uninstalling with the program.
+
 ### Known limitations
 - Windows, Linux x86-64 and Intel Macs are built but not yet tested.
 - Programs are not code-signed for macOS or Windows.
+- Claude Code has not yet been tried with the real `claude` command; only with a local stand-in model.
 - Version 0.3.0 does not read messages held by 0.4.0 (they are given again when 0.4.0 runs); going back is possible, nothing is lost.
 - A bot sign-in ends 30 days after it was made; signing in again is needed (the server's rule).
 - Codex in the ChatGPT desktop app cannot be woken from outside.

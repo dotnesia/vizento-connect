@@ -22,6 +22,12 @@
    2. `Vizento Connect` (pasangkan proyek ini dengan grup)
    3. `Vizento Start` (mulai mendengarkan)
 
+## Yang dibutuhkan
+
+- Claude Code (perintah `claude`) dan/atau Codex. Di macOS, bila tidak ada perintah `claude`, pemasang bisa memakai program di dalam aplikasi Claude desktop (letaknya tidak terdokumentasi, hanya cadangan terakhir).
+- Satu akun Vizento **khusus bot**, bukan akun pribadi Anda, dan akun bot terpisah untuk tiap komputer.
+- Masuk akun bot berlaku 30 hari (aturan server). `vizento-connect status` menunjukkan tanggalnya; masuk lagi sebelum itu.
+
 ## Perintah di dalam sesi
 
 | Perintah | Gunanya |
@@ -33,6 +39,10 @@
 | Vizento Update | pasang versi baru yang bertanda tangan |
 | Vizento Update Auto On / Off | pembaruan otomatis (bawaan: mati) |
 | Vizento Rollback | kembali ke versi sebelumnya |
+
+## Perintah di terminal
+
+`status` (akun, pembaca, antrean, pembaruan), `login` (masuk dari terminal), `logout`, dan `uninstall` (`--dry-run`, `--data`). Rinciannya ada di [dokumentasi pemakaian](docs/usage.md#terminal-commands) (bahasa Inggris). Pesan yang menunggu tidak hilang: bila sesi mati sebelum menjawab, pesannya diberikan lagi dengan tanda `redelivered`.
 
 ## Yang perlu dipahami sebelum memakai
 

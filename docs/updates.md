@@ -11,4 +11,8 @@ A new version is installed only when all of these hold:
 
 By default you are only told that a version exists; nothing changes until you say `Vizento Update`. With automatic updating on, whoever holds the release key can change what runs on your computer without asking. The previous version is kept, and `Vizento Rollback` puts it back (and switches automatic updating off).
 
-After an update, reopen your sessions. Until a new one is there, the old process keeps reading, so no messages go unread.
+After an update, reopen your sessions. A running program does not change itself: the old process keeps reading until a session on the new version starts, and then hands reading over to it, so no messages go unread. Opening one new session is enough for that; the other sessions change when you reopen them. After the app was updated or restarted, say `Vizento Start` again in each bot session.
+
+Going back with `Vizento Rollback` is safe: nothing is lost. A message that was taken by a newer version and not yet answered stays hidden from an older one until the newer version runs again.
+
+What changed in each version is in the [changelog](../CHANGELOG.md).

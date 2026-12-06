@@ -7,6 +7,8 @@
 3. Send the six-digit code in that group from your account within 30 minutes.
 4. Say `Vizento Start`.
 
+The bot's sign-in lasts **30 days** (the server's rule). `vizento-connect status` shows when it ends, and from five days before, `status`, the background waiter and the session tell you. Sign in again with `login-web` (or `login`) before then.
+
 ## Commands in a session
 
 | Say | Effect |
@@ -28,13 +30,26 @@
 - Messages in end-to-end encrypted chats cannot be read by the bot.
 - Several projects can share one bot account. Start a message with `#project-name` to send it to that project.
 
+## Waiting messages and tasks
+
+Messages that nobody has taken wait in a queue on your computer (1,000 per project; when it is full the oldest are let go and their senders are told).
+
+- `inbox` and `wait` give at most 20 messages (about 40,000 characters) at a time, oldest first, and say how many more wait.
+- A message is kept until the session shows it has it (any later tool call). If the call is cancelled it goes back. If the session ends or dies without another call, it is given again, marked `redelivered`, and is no longer a task: check what was already done first.
+- A message deleted while it waited is not given. One that was edited is given with the new text, marked `edited`.
+- Every message carries the time it was sent. A message older than 24 hours is never a task, even in work mode (`VIZENTO_TASK_MAX_HOURS`, `0` for no limit).
+- A sender is told once when a message has waited more than five minutes and no session took it (`VIZENTO_IDLE_NOTICE_MINUTES`, `0` for off).
+- Reactions (👀 ⏳ ✅) are sent in the background, about 60 a minute after the first 20, so after a large backlog they can trail behind.
+
 ## Work mode
 
 With work mode on, messages from **the account that connected the group** are treated as tasks. Forwarded messages and other people's messages never are. The model is instructed to ask in the chat before committing, pushing, releasing, deleting, sending anything elsewhere or touching secrets. This is an instruction, not a technical barrier. How often your app asks for approval is set by its permission mode, which only you change.
 
 ## Claude desktop app and Claude Code
 
-`Vizento Start` runs a small background waiter that wakes the session when a message arrives. Keep the session open. After restarting the app, say `Vizento Start` again.
+`Vizento Start` runs a small background waiter that wakes the session when a message arrives. Keep the session open. After the app is updated or restarted the waiter stops: say `Vizento Start` again in each bot session.
+
+Claude Code in a terminal works the same way. It has been tried with a local stand-in model only; see the [tested table](../README.md#platform-support).
 
 ## Codex in the ChatGPT desktop app
 
@@ -58,10 +73,14 @@ The program is at `~/.vizento-connect/plugins/vizento/bin/vizento-connect`.
 
 | Command | Effect |
 |---|---|
+| `vizento-connect status` | the bot account and when its sign-in ends, the reading process, waiting messages per project, updates (no tokens) |
 | `vizento-connect login-web` | sign in the bot account through the browser |
+| `vizento-connect login` | sign in from the terminal, for a computer without a browser (macOS and Linux; on Windows use `login-web`, because the two-step password cannot be hidden) |
+| `vizento-connect logout [--local]` | sign the bot out on the server and forget the sign-in here; `--local` only forgets it on this computer |
 | `vizento-connect access [list \| pending \| allow <n> \| remove <id>]` | who may reach a session |
 | `vizento-connect route [list \| default <route> \| chat <n> <route> \| reset <n>]` | which chat goes to which project |
 | `vizento-connect update [check \| apply \| auto_on \| auto_off \| rollback]` | updates |
+| `vizento-connect uninstall [--dry-run] [--data]` | take off what the installer added; see [Installation](installation.md#uninstall) |
 | `vizento-connect version` | the installed version |
 
 ## Environment variables
@@ -74,3 +93,6 @@ The program is at `~/.vizento-connect/plugins/vizento/bin/vizento-connect`.
 | `VIZENTO_CHANNEL_DIR` | where sign-in and settings are kept |
 | `VIZENTO_INSTALL_DIR` | where the installer puts the program |
 | `VIZENTO_NO_OPEN` | do not open the browser for the sign-in page |
+| `VIZENTO_TASK_MAX_HOURS` | how old a message may be and still be a task (default 24, `0` for no limit) |
+| `VIZENTO_IDLE_NOTICE_MINUTES` | tell a sender when no session took their message for this long (default 5, `0` for off) |
+| `VIZENTO_SIGNIN_DAYS` | how long the server keeps a sign-in, if it is set otherwise (default 30, `0` for no warning) |
