@@ -6,19 +6,33 @@ Pair a Vizento group with a Claude project. Receive messages and attachments, th
 
 ## Install
 
-1. Install the local executable from the [signed Vizento Connect release](https://github.com/dotnesia/vizento-connect-releases/releases/latest).
-2. Add Vizento Connect in Claude. For this package, set **Vizento Connect executable** to the full path of the installed program. You can use `vizento-connect` if that command is on Claude's PATH. On Windows, select `vizento-connect.exe`.
-3. Sign in to your Vizento bot account through Setup in your terminal.
+1. Install the local executable from the [signed Vizento Connect release](https://github.com/dotnesia/vizento-connect/releases/latest). On macOS and Linux:
 
-Use one Vizento plugin installation per Claude profile. If you already installed it with Vizento Connect Setup, keep using the existing installation until you decide to switch to this distribution.
+   ```sh
+   curl -fsSL https://github.com/dotnesia/vizento-connect/releases/latest/download/get.sh | sh
+   ```
 
-In Claude Code, you can install the plugin from the Vizento release repository:
+   The installer opens Setup, where you sign in to your Vizento bot account. If you choose **Claude** there, Setup installs the same plugin from its own copy, so you can skip step 2. If you add this marketplace first, Setup keeps it and fills in the executable path for you on every system, Windows included.
 
-```text
-/plugin install vizento --marketplace dotnesia/vizento-connect-releases
-```
+2. Add the marketplace and install the plugin. In a Claude Code session:
 
-Run `/plugin configure vizento@vizento-releases` to set the executable path for the GitHub installation.
+   ```text
+   /plugin marketplace add dotnesia/vizento-connect
+   /plugin install vizento@vizento-connect
+   ```
+
+   Or in your terminal:
+
+   ```sh
+   claude plugin marketplace add dotnesia/vizento-connect
+   claude plugin install vizento@vizento-connect
+   ```
+
+3. Restart Claude so it starts the plugin's MCP server.
+
+On macOS and Linux the plugin finds the executable where the installer puts it, `~/.vizento-connect/plugins/vizento/bin/vizento-connect`. On Windows, or if you installed it in another folder with `VIZENTO_INSTALL_DIR`, set **Vizento Connect executable** to the full path with `/plugin configure vizento@vizento-connect`. The Windows installer puts it at `%LOCALAPPDATA%\VizentoConnect\plugins\vizento\bin\vizento-connect.exe`; write the path out in full. Claude may report that the option is not set; the default above is used until you change it. Run `/mcp` to check that the `vizento` server is connected.
+
+The plugin is `vizento@vizento-connect` whether it comes from this marketplace or from Setup, so a Claude profile holds one copy. Setup replaces copies under earlier names (`vizento@vizento`, `vizento@vizento-releases`) and keeps pairings and queues.
 
 ## Pair and use a project
 
@@ -28,6 +42,6 @@ Open Claude in the project folder and run `/vizento:connect` to pair a group. Us
 
 The local MCP executable sends and receives data through your configured Vizento server. The default is `web.vizento.id`. Your signed-in bot account and group permissions control access. Manage the executable and its updates through the official Vizento Connect distribution.
 
-[Website](https://vizento.id/) · [Messenger](https://web.vizento.id/) · [Documentation](https://github.com/dotnesia/vizento-connect-releases#quick-start) · [Support](https://vizento.id/help-en.html) · [Privacy](https://vizento.id/privacy-en.html) · [Terms](https://vizento.id/terms-en.html)
+[Website](https://vizento.id/) · [Messenger](https://web.vizento.id/) · [Documentation](https://github.com/dotnesia/vizento-connect#quick-start) · [Support](https://vizento.id/help-en.html) · [Privacy](https://vizento.id/privacy-en.html) · [Terms](https://vizento.id/terms-en.html)
 
 See the [Vizento Connect Plugin License](LICENSE) for permissions to use and share this package.

@@ -1,15 +1,16 @@
 {
   "name": "vizento",
   "displayName": "Vizento Connect",
-  "version": "0.4.6-preview.1",
+  "version": "0.5.0",
   "description": "Pair a Vizento group with a Claude project. Receive messages and attachments, then share progress, replies, and files with the group.",
   "author": {
     "name": "Vizento",
     "url": "https://vizento.id/"
   },
   "homepage": "https://vizento.id/",
+  "license": "LicenseRef-Vizento-Connect-Plugin",
   "icon": "./assets/vizento-logo.png",
-  "documentationUrl": "https://github.com/dotnesia/vizento-connect-releases#quick-start",
+  "documentationUrl": "https://github.com/dotnesia/vizento-connect#quick-start",
   "supportUrl": "https://vizento.id/help-en.html",
   "privacyPolicyUrl": "https://vizento.id/privacy-en.html",
   "termsOfServiceUrl": "https://vizento.id/terms-en.html",
@@ -17,8 +18,8 @@
     "executable": {
       "type": "string",
       "title": "Vizento Connect executable",
-      "description": "Path to your official Vizento Connect executable. Use an absolute path if Claude does not inherit your terminal PATH.",
-      "default": "vizento-connect"
+      "description": "Path to the official Vizento Connect executable. The default is where the installer puts it on macOS and Linux. On Windows use %LOCALAPPDATA%\\VizentoConnect\\plugins\\vizento\\bin\\vizento-connect.exe written out in full, and use the full path too if you installed it with VIZENTO_INSTALL_DIR.",
+      "default": "${HOME}/.vizento-connect/plugins/vizento/bin/vizento-connect"
     }
   },
   "mcpServers": {

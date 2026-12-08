@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "vizento-connect",
-  "version": "0.4.6-preview.1",
+  "name": "vizento",
+  "version": "0.5.0",
   "description": "Set up Vizento Connect for Codex and pair a Vizento group with your project.",
   "extensions": {
     "com.openai": {
@@ -33,5 +33,5 @@
     "url": "https://vizento.id/"
   },
   "homepage": "https://vizento.id/",
-  "repository": "https://github.com/dotnesia/vizento-connect-releases"
+  "repository": "https://github.com/dotnesia/vizento-connect"
 }

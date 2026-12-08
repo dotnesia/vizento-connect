@@ -1,11 +1,11 @@
 {
-  "name": "vizento-releases",
+  "name": "vizento-connect",
   "interface": {
     "displayName": "Vizento"
   },
   "plugins": [
     {
-      "name": "vizento-connect",
+      "name": "vizento",
       "source": {
         "source": "local",
         "path": "./codex-plugin"

@@ -8,7 +8,7 @@
 
 ## Plugin marketplaces
 
-Use the [signed Vizento Connect release](https://github.com/dotnesia/vizento-connect-releases/releases/latest) to install the executable. The marketplace packages provide setup and project commands for [Claude](claude-plugin/README.md) and [Codex](codex-plugin/README.md). They use the official local executable.
+Use the [signed Vizento Connect release](https://github.com/dotnesia/vizento-connect/releases/latest) to install the executable. The marketplace packages provide setup and project commands for [Claude](claude-plugin/README.md) and [Codex](codex-plugin/README.md). They use the official local executable.
 
 This repository provides the Vizento marketplace source. Listings in the public Anthropic and OpenAI directories go through their respective review processes.
 

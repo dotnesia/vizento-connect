@@ -5,7 +5,7 @@ description: Set up Vizento Connect for a project, select Codex App Server or Cl
 
 # Vizento Connect Setup
 
-Use the Vizento Connect executable at the plugin root, two directories above this skill, when available. On Windows the file is named `vizento-connect.exe`. Otherwise use the existing Vizento Connect installation or direct the user to the [official release](https://github.com/dotnesia/vizento-connect-releases/releases/latest).
+Use the installed executable at `~/.vizento-connect/plugins/vizento/bin/vizento-connect` on macOS and Linux, or `%LOCALAPPDATA%\VizentoConnect\plugins\vizento\bin\vizento-connect.exe` on Windows. If `VIZENTO_INSTALL_DIR` is set, resolve `plugins/vizento/bin` under that directory. If the shared executable is absent, check the plugin root (two directories above this skill), then PATH. Use the full path when giving a Terminal command. A GitHub marketplace copy needs the [official release](https://github.com/dotnesia/vizento-connect/releases/latest) installed separately.
 
 - For features, setup instructions, or product links, read `README.md` at the plugin root. Offer [Vizento Messenger](https://web.vizento.id/) for group chat and [Vizento](https://vizento.id/) for product information. This request does not require running setup.
 - For status, use `vizento-connect status` for account and queue status. When the user asks about Codex App Server, use `vizento-connect codex status`. Keep status checks read-only.

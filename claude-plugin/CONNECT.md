@@ -2,7 +2,7 @@
 
 Hubungkan grup Vizento ke proyek Codex atau Claude. Pesan masuk ke sesi yang dipasangkan, dan Vizento Connect mengirim progres serta hasilnya kembali ke grup. Pekerjaan AI memakai akun Codex atau Claude Anda.
 
-[Buka Vizento Messenger](https://web.vizento.id/) · [Situs Vizento](https://vizento.id/) · [Unduhan dan catatan rilis](https://github.com/dotnesia/vizento-connect-releases/releases) · [Bantuan Messenger](https://vizento.id/help.html)
+[Buka Vizento Messenger](https://web.vizento.id/) · [Situs Vizento](https://vizento.id/) · [Unduhan dan catatan rilis](https://github.com/dotnesia/vizento-connect/releases) · [Bantuan Messenger](https://vizento.id/help.html)
 
 ## Pilih mode dan pintasan
 
@@ -15,6 +15,8 @@ Hubungkan grup Vizento ke proyek Codex atau Claude. Pesan masuk ke sesi yang dip
 Gunakan `vizento-connect setup` untuk memasang Codex, Claude, atau keduanya dari satu binary. Setup mendukung login browser, token bot dengan input tersembunyi, dan server API self-hosted. Pairing dan pembatasan pengirim disimpan per profil.
 
 Marketplace lokal Claude mencantumkan Vizento sebagai pengembang dan mengelompokkan plugin di kategori **Communication**. Paket menyertakan dua ilustrasi alur, panduan pengguna, dan metadata tautan resmi. Claude Desktop dapat memakai ikon bawaan untuk plugin lokal. Anthropic mengatur tampilan dan publikasi halaman direktori melalui [Developer Portal Claude](https://claude.com/docs/plugins/submit).
+
+Program `vizento-connect` memakai [Vizento Connect Binary License](BINARY-LICENSE), termasuk salinan dari `get.sh`, `get.ps1`, dan updater. Paket plugin Claude dan Codex memakai [Vizento Connect Plugin License](LICENSE). Lisensi komponen pihak ketiga ada di [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt); `vizento-connect licenses` menampilkan lisensi program beserta lisensi pihak ketiga.
 
 ## Fitur yang tersedia
 
@@ -34,7 +36,7 @@ Marketplace lokal Claude mencantumkan Vizento sebagai pengembang dan mengelompok
 Jalankan `vizento-connect setup`. Dari ZIP, klik dua kali `install.command` di macOS atau `install.bat` di Windows. Di Linux gunakan `bash install.sh`. Di Linux dengan BusyBox, perintah `vizento-connect sessions` memerlukan `ps` dari `procps` untuk menampilkan daftar proses. Skrip unduhan `get.sh` dan `get.ps1` juga membuka menu yang sama setelah memeriksa hash paket.
 
 ```sh
-curl -fsSL https://github.com/dotnesia/vizento-connect-releases/releases/latest/download/get.sh | sh
+curl -fsSL https://github.com/dotnesia/vizento-connect/releases/latest/download/get.sh | sh
 ```
 
 1. Pilih **Codex**, **Claude**, atau **keduanya**. Jika hanya satu klien ditemukan, pemasang memilihnya. Di macOS, pilih **App Server** atau **MCP** untuk Codex. Marketplace dan plugin Codex disiapkan otomatis saat Codex dipilih.
@@ -45,7 +47,7 @@ Pilih **0. Bantuan perintah** dari menu Setup untuk melihat referensi yang sama 
 
 ### Claude Code CLI
 
-Di Claude, nama tampilan plugin adalah **Vizento Connect**. Identitas instalasi tetap `vizento@vizento`. Jika hanya ingin memasang integrasi Claude, jalankan `vizento-connect setup --client claude`. Tambahkan `--dry-run` untuk memeriksa deteksi Claude sebelum memasang. Alur dengan opsi `--client claude` memasang plugin MCP. Untuk login bot dan pairing dari satu menu, jalankan `vizento-connect setup` lalu pilih **Claude**.
+Di Claude, nama tampilan plugin adalah **Vizento Connect**. Identitas plugin sama di Claude dan Codex, dari sumber mana pun: `vizento@vizento-connect`. Setup memasangnya dari salinan lokal tanpa perlu GitHub. Dari marketplace GitHub, pasang dengan `claude plugin marketplace add dotnesia/vizento-connect` lalu `claude plugin install vizento@vizento-connect`, atau di Codex `codex plugin marketplace add dotnesia/vizento-connect` lalu `codex plugin add vizento@vizento-connect`. Jika marketplace GitHub sudah ditambahkan, Setup memakainya dan mengisi jalur program, juga di Windows. Nama lama (`vizento@vizento`, `vizento@vizento-releases`, `vizento-connect@vizento-local`) diganti oleh Setup atau pembaruan; pairing dan antrean tetap. Program `vizento-connect` sendiri tidak memerlukan plugin, misalnya untuk bot atau `relay`. Jika hanya ingin memasang integrasi Claude, jalankan `vizento-connect setup --client claude`. Tambahkan `--dry-run` untuk memeriksa deteksi Claude sebelum memasang. Alur dengan opsi `--client claude` memasang plugin MCP. Untuk login bot dan pairing dari satu menu, jalankan `vizento-connect setup` lalu pilih **Claude**.
 
 Verifikasi plugin dengan `claude plugin list`. Buka sesi `claude` baru dari folder proyek. Jika grup belum dipasangkan, ketik **Vizento Connect** untuk memilih grup, lalu **Vizento Start** agar sesi mulai menerima pesan. Jalankan kembali **Vizento Start** setelah sesi pendengar dibuka ulang.
 
@@ -91,7 +93,7 @@ App Server mulai dalam keadaan berhenti dan memakai workspace serta chat tersend
 
 ## Perintah terminal
 
-Program ada di `~/.vizento-connect/plugins/vizento/bin/vizento-connect`. Jalankan `vizento-connect help`, `vizento-connect --help`, atau `vizento-connect setup --help` untuk daftar lengkap. Dari sesi MCP, ketik **Vizento Help**. Buka ulang sesi MCP setelah memperbarui binary agar tool baru ditemukan.
+Claude dan Codex MCP memakai binary di `~/.vizento-connect/plugins/vizento/bin/vizento-connect` atau `%LOCALAPPDATA%\VizentoConnect\plugins\vizento\bin\vizento-connect.exe` di Windows. Jalankan `vizento-connect help` atau ketik **Vizento Help** di sesi MCP.
 
 | Perintah | Gunanya |
 |---|---|

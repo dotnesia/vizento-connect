@@ -130,6 +130,6 @@ First public preview.
 - Codex in the ChatGPT desktop app cannot be woken from outside.
 - The program's own messages are in Indonesian.
 
-[Unreleased]: https://github.com/dotnesia/vizento-connect-releases/compare/v0.4.0...HEAD
-[0.4.0]: https://github.com/dotnesia/vizento-connect-releases/releases/tag/v0.4.0
-[0.3.0]: https://github.com/dotnesia/vizento-connect-releases/releases/tag/v0.3.0
+[Unreleased]: https://github.com/dotnesia/vizento-connect/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/dotnesia/vizento-connect/releases/tag/v0.4.0
+[0.3.0]: https://github.com/dotnesia/vizento-connect/releases/tag/v0.3.0

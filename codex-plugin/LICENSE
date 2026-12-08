@@ -4,8 +4,9 @@ Copyright (c) 2026 Vizento. All rights reserved except as granted below.
 
 1. Scope. This license covers the Vizento-owned materials delivered in the
 Vizento Connect plugin packages for Claude and Codex, including their
-configuration, instructions, documentation, and artwork. Separately
-distributed executables and services remain subject to their own terms.
+configuration, instructions, documentation, and artwork. The Vizento
+Connect executable is covered by the Vizento Connect Binary License, and
+hosted services by their own terms.
 Third-party materials remain subject to their respective licenses.
 
 2. Permission to use. Vizento grants you a worldwide, non-exclusive,

@@ -8,7 +8,7 @@
 
 ## Marketplace plugin
 
-Gunakan [rilis bertanda tangan Vizento Connect](https://github.com/dotnesia/vizento-connect-releases/releases/latest) untuk memasang binary. Paket marketplace menyediakan panduan dan perintah proyek untuk [Claude](claude-plugin/README.md) dan [Codex](codex-plugin/README.md). Keduanya memakai binary resmi yang terpasang di komputer Anda.
+Gunakan [rilis bertanda tangan Vizento Connect](https://github.com/dotnesia/vizento-connect/releases/latest) untuk memasang binary. Paket marketplace menyediakan panduan dan perintah proyek untuk [Claude](claude-plugin/README.md) dan [Codex](codex-plugin/README.md). Keduanya memakai binary resmi yang terpasang di komputer Anda.
 
 Repositori ini menyediakan sumber marketplace Vizento. Listing di direktori publik Anthropic dan OpenAI mengikuti proses tinjauan masing-masing.
 
