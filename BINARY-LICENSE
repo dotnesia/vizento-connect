@@ -28,8 +28,11 @@ within your organization if you keep this license with it.
 and installers. Vizento may publish the executable through other channels
 under this license or under separate terms.
 
-4. Restrictions. Except as permitted by this license, a separate written
-permission from Vizento, or applicable law, you may not:
+4. Restrictions. These restrictions apply to the Vizento-owned portions of
+the executable. Third-party components remain governed by their own
+licenses, and these restrictions do not limit the rights those licenses
+grant. Except as permitted by this license, a separate written permission
+from Vizento, or applicable law, you may not:
   a. sell, rent, sublicense, or publicly redistribute the executable, or
      offer it for download outside your organization;
   b. publish or distribute a modified version of the executable, or present
