@@ -86,6 +86,8 @@ On Linux you can use `sha256sum -c SHA256SUMS --ignore-missing`. The programs ar
 
 ## About this repository
 
-This repository holds the **releases and documentation** of Vizento Connect. The source code is not published here, and no open-source licence is granted.
+The executable is covered by the [Vizento Connect Binary License](BINARY-LICENSE). Its dependencies remain under their [third-party licenses](THIRD_PARTY_NOTICES.txt). The [Claude](claude-plugin/LICENSE) and [Codex](codex-plugin/LICENSE) packages carry the separate plugin license.
+
+This repository holds the **releases and documentation** of Vizento Connect. The application source code is kept in a separate repository. Vizento grants the permissions described in the licenses above for its own materials.
 
 Claude and Claude Code are products of Anthropic; Codex and ChatGPT are products of OpenAI. Vizento Connect is not affiliated with or endorsed by either. You are responsible for using your subscriptions within their terms.

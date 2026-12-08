@@ -61,4 +61,6 @@ Repositori ini menyediakan sumber marketplace Vizento. Listing di direktori publ
 
 ## Tentang repositori ini
 
-Repositori ini berisi **rilis dan dokumentasi**. Kode sumber tidak dipublikasikan di sini, dan tidak ada lisensi sumber terbuka yang diberikan. Vizento Connect tidak berafiliasi dengan Anthropic atau OpenAI. Pemakaian langganan Anda sesuai ketentuan mereka adalah tanggung jawab Anda.
+Program menggunakan [Lisensi Binary Vizento Connect](BINARY-LICENSE). Dependensinya tetap mengikuti [lisensi pihak ketiga](THIRD_PARTY_NOTICES.txt). Paket [Claude](claude-plugin/LICENSE) dan [Codex](codex-plugin/LICENSE) menyertakan lisensi plugin yang terpisah.
+
+Repositori ini berisi **rilis dan dokumentasi**. Kode sumber aplikasi disimpan di repositori terpisah. Izin atas materi milik Vizento diatur dalam lisensi di atas. Vizento Connect tidak berafiliasi dengan Anthropic atau OpenAI. Pemakaian langganan Anda sesuai ketentuan mereka adalah tanggung jawab Anda.

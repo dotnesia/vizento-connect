@@ -1,0 +1,78 @@
+Vizento Connect Binary License
+
+Copyright (c) 2026 Vizento (https://vizento.id/).
+All rights reserved except as granted below.
+
+1. Scope. This license covers the official Vizento Connect executable
+("vizento-connect", or "vizento-connect.exe" on Windows) for every supported
+system, in the form Vizento publishes it: a release download from
+https://github.com/dotnesia/vizento-connect, a copy installed by the
+official get.sh, get.ps1, install.sh, install.command, or install.bat
+scripts, and a copy placed by the executable's own signed updater. It also
+covers updates of the executable unless an update comes with other terms.
+The Vizento Connect plugin packages for Claude and Codex are covered by the
+Vizento Connect Plugin License. Third-party components in the executable
+remain under their own licenses, listed in THIRD_PARTY_NOTICES.txt and
+printed by "vizento-connect licenses".
+
+2. Permission to use. Vizento grants you a worldwide, non-exclusive,
+royalty-free license to install and run official copies of the executable on
+computers you own or control, for personal use or your organization's
+internal use, including commercial work. This includes running it as a bot,
+an MCP server, a webhook relay, a background worker, or from the command
+line, and pairing it with the Vizento groups and accounts you are allowed to
+use. You may make backup copies and copy the executable between computers
+within your organization if you keep this license with it.
+
+3. Official distribution. You may share links to official Vizento releases
+and installers. Vizento may publish the executable through other channels
+under this license or under separate terms.
+
+4. Restrictions. Except as permitted by this license, a separate written
+permission from Vizento, or applicable law, you may not:
+  a. sell, rent, sublicense, or publicly redistribute the executable, or
+     offer it for download outside your organization;
+  b. publish or distribute a modified version of the executable, or present
+     an unofficial build as an official Vizento release;
+  c. reverse engineer, decompile, or disassemble the executable, except to
+     the extent applicable law permits this despite this restriction;
+  d. disable or circumvent the release signature and checksum checks, or
+     the access controls of a Vizento service; or
+  e. use the executable to break the law, to access accounts or groups
+     without permission, or in a way that violates the terms of a Vizento
+     service you connect to.
+This license does not grant a right to use Vizento names, logos, or
+trademarks to identify or endorse a separate product.
+
+5. Updates. The executable can check for new releases and install them after
+verifying their signature and checksum. Automatic updates are off unless you
+turn them on, and you can turn them off and roll back with the commands the
+executable provides.
+
+6. Services and data. The executable connects to the Vizento server you
+configure, by default web.vizento.id, using the bot account you sign in
+with. Use of a Vizento hosted service is subject to its Terms of Service at
+https://vizento.id/terms-en.html and its Privacy Policy at
+https://vizento.id/privacy-en.html. Use of Claude, Codex, or another client
+you connect the executable to is subject to that client's terms.
+
+7. Ownership. The executable is licensed, not sold. Vizento keeps all rights
+not expressly granted in this license.
+
+8. Termination. This license ends automatically if you do not comply with
+it. When it ends, stop using the executable and delete your copies.
+Sections 4, 7, 9, and 10 survive termination.
+
+9. Warranty. To the extent permitted by applicable law, the executable is
+provided as is, without warranties of merchantability, fitness for a
+particular purpose, or non-infringement.
+
+10. Liability. To the extent permitted by applicable law, Vizento is not
+liable for indirect, incidental, special, or consequential damages, or for
+lost data, profits, or business, arising from the use of or inability to use
+the executable.
+
+11. Statutory rights. Nothing in this license excludes any warranty, right,
+or remedy that cannot lawfully be excluded.
+
+Questions about this license: https://vizento.id/help-en.html
