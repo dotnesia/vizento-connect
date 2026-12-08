@@ -1,0 +1,22 @@
+{
+  "name": "vizento-releases",
+  "owner": {
+    "name": "Vizento",
+    "url": "https://vizento.id/"
+  },
+  "description": "Pair a Vizento group with a Claude project. Receive messages and attachments, then share progress, replies, and files with the group.",
+  "plugins": [
+    {
+      "name": "vizento",
+      "displayName": "Vizento Connect",
+      "description": "Pair a Vizento group with a Claude project. Receive messages and attachments, then share progress, replies, and files with the group.",
+      "author": {
+        "name": "Vizento",
+        "url": "https://vizento.id/"
+      },
+      "homepage": "https://vizento.id/",
+      "category": "Communication",
+      "source": "./claude-plugin"
+    }
+  ]
+}

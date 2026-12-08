@@ -1,0 +1,35 @@
+{
+  "name": "vizento",
+  "displayName": "Vizento Connect",
+  "version": "0.4.6-preview.1",
+  "description": "Pair a Vizento group with a Claude project. Receive messages and attachments, then share progress, replies, and files with the group.",
+  "author": {
+    "name": "Vizento",
+    "url": "https://vizento.id/"
+  },
+  "homepage": "https://vizento.id/",
+  "icon": "./assets/vizento-logo.png",
+  "documentationUrl": "https://github.com/dotnesia/vizento-connect-releases#quick-start",
+  "supportUrl": "https://vizento.id/help-en.html",
+  "privacyPolicyUrl": "https://vizento.id/privacy-en.html",
+  "termsOfServiceUrl": "https://vizento.id/terms-en.html",
+  "userConfig": {
+    "executable": {
+      "type": "string",
+      "title": "Vizento Connect executable",
+      "description": "Path to your official Vizento Connect executable. Use an absolute path if Claude does not inherit your terminal PATH.",
+      "default": "vizento-connect"
+    }
+  },
+  "mcpServers": {
+    "vizento": {
+      "command": "${user_config.executable}",
+      "args": [
+        "serve"
+      ],
+      "env": {
+        "VIZENTO_PROJECT_DIR": "${CLAUDE_PROJECT_DIR}"
+      }
+    }
+  }
+}

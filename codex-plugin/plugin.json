@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vizento-connect",
+  "version": "0.4.6-preview.1",
+  "description": "Set up Vizento Connect for Codex and pair a Vizento group with your project.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/vizento-connect-setup/SKILL.md",
+      "interface": {
+        "displayName": "Vizento Connect",
+        "shortDescription": "Connect Vizento group chats",
+        "defaultPrompt": [
+          "Help me set up Vizento Connect for this project.",
+          "Check Vizento Connect status for this project.",
+          "Show me what Vizento Connect can do and where to get help."
+        ],
+        "longDescription": "Pair a Vizento group with your project to receive messages and attachments and send progress, replies, and files. Choose App Server for background processing on macOS or MCP to work in an open Codex session.",
+        "developerName": "Vizento",
+        "brandColor": "#3B82F6",
+        "logo": "./assets/vizento-logo.png",
+        "composerIcon": "./assets/vizento-icon.png",
+        "category": "Communication",
+        "websiteURL": "https://vizento.id/",
+        "privacyPolicyURL": "https://vizento.id/privacy-en.html",
+        "termsOfServiceURL": "https://vizento.id/terms-en.html",
+        "supportURL": "https://vizento.id/help-en.html"
+      },
+      "requires_local_executor": true
+    }
+  },
+  "author": {
+    "name": "Vizento",
+    "url": "https://vizento.id/"
+  },
+  "homepage": "https://vizento.id/",
+  "repository": "https://github.com/dotnesia/vizento-connect-releases"
+}
