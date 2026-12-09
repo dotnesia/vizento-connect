@@ -6,6 +6,18 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.2] - 2026-12-09
+
+### Added
+
+- `vizento-connect route prune` previews unused route entries. `--apply` checks again and backs up routing metadata before removing entries. Default, mapped, paired, reserved and active routes, plus any route with queued or held data, are kept.
+- Setup can add more than two groups to one managed Codex App Server. Each group keeps its own route, workspace, and queue.
+
+### Fixed
+
+- `route list` shows paired groups before their first accepted message, with the same row numbers used by `route chat`.
+- Codex App Server passes available quoted messages as context alongside the current request. If the quoted text is unavailable, Codex is told to ask for it when needed.
+
 ## [0.5.1] - 2026-12-09
 
 ### Added
