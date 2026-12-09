@@ -6,6 +6,18 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.3] - 2026-12-09
+
+### Added
+
+- Enable question answering per paired group, using only the source files selected by the operator. Members can ask questions in ordinary chat without a mention or command. On macOS, the existing Claude Code sign-in can answer without an additional model API key. Tasks still require a separate Allow User Task grant.
+
+### Fixed
+
+- Text replies in paired groups with device storage retain quote context across a Connector restart when the original text was recently received by the Connector. The cache is scoped to the group, limited to 500 text entries for up to 24 hours, and respects message deletions and group retention.
+- Codex App Server can also recover quotes of its own recent text replies from the sending group’s receipt after the device API stops listing the reply.
+- Claude MCP and Codex MCP can recover quotes of their own confirmed text replies from a local cache shared across sessions. The cache applies to paired groups with device storage and checks the same retention and deletion rules as incoming quotes.
+
 ## [0.5.2] - 2026-12-09
 
 ### Added
