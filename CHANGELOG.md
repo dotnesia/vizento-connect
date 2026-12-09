@@ -6,6 +6,20 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.1] - 2026-12-09
+
+### Added
+
+- Setup can add a second group to an existing macOS Codex App Server or pair a separate project through Codex MCP. An existing App Server can now be reused without skipping the integration choices.
+
+### Changed
+
+- Browser sign-in for Vizento bot accounts uses a responsive Vizento Connect layout with light and dark modes. Custom API addresses remain available under server settings.
+
+### Fixed
+
+- Adding an App Server group waits until existing work has finished, preserves the configured repositories and modes of existing groups, and leaves the new route paused until activation. Repeating Setup for the same group does not duplicate the route.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added
