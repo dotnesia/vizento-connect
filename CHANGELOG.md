@@ -6,6 +6,16 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.7] - 2026-12-10
+
+### Added
+
+- Codex App Server Q&A can use relevant excerpts from tracked source in the repositories selected during Setup. The connector reads those repositories locally and group questions stay outside coding history.
+
+### Fixed
+
+- Codex Q&A uses recognized Indonesian project guides and prioritizes documented previews and backend validation when relevant. Answers distinguish a preview before activation from actual results after a transaction, and cite the source for product-specific settings.
+
 ## [0.5.6] - 2026-12-10
 
 ### Fixed
