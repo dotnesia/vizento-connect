@@ -6,6 +6,13 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.6] - 2026-12-10
+
+### Fixed
+
+- Group Q&A follows the configured integration. Managed Codex App Server groups use the service's Codex model with an isolated Q&A thread; Claude MCP groups retain their Claude provider. Explicit provider settings stay in effect. An inconsistent Codex reservation stops Q&A rather than changing provider. Codex can use supported project documentation from repositories selected in Setup when no explicit reference files are provided.
+- Group Q&A answers direct greetings and casual questions. During the group cooldown, the first message addressed by mention or `/tanya` receives a notice without making an extra model call.
+
 ## [0.5.5] - 2026-12-10
 
 ### Added
