@@ -6,6 +6,19 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.5] - 2026-12-10
+
+### Added
+
+- Choose how each paired group asks questions: ordinary chat, a bot mention, the `/tanya` command, or both a mention and the command.
+- CLI, App Server, and MCP status show the group's Q&A setting, trigger, provider, and reference count. CLI, Setup, and MCP help share the command reference. Run `vizento-connect access qa --help` for just the Q&A commands.
+
+### Changed
+
+- Q&A is enabled by default for paired groups with a recorded owner. On macOS it uses the existing Claude Code sign-in by default. Other platforms require a configured model provider.
+- Reference files are optional. The model prioritizes relevant references when supplied and otherwise answers from general knowledge. Q&A has no repository or terminal access.
+- With Q&A enabled, coding tasks require an Allow User Task grant, including for the pairing account, and the `VZ-APP-SERVER-TASK` prefix. Approve that account again if it previously relied on implicit permission. One model call per group every 20 seconds remains the limit.
+
 ## [0.5.4] - 2026-12-10
 
 ### Added
