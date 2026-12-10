@@ -6,6 +6,25 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.4] - 2026-12-10
+
+### Added
+
+- `update status`, `sessions`, and `codex status` show installed and running versions separately for MCP sessions, waiters, and managed Codex App Server workers. A running version is shown as unknown when the process has no version record.
+- Install standalone Relay from Setup or the CLI on macOS, Linux with systemd, and Windows. Relay supports starting at sign-in or at system boot when the platform requirements are met.
+- Use `relay queue status [<webhook>]` to inspect pending deliveries, the oldest event, the next attempt, active leases, and the latest failure without claiming events.
+- Queued webhooks use per-webhook delivery keys and can be restricted to an exact private destination URL. After a lease expires, a standby Relay can continue with the same signed event ID and remaining retry budget. Receivers can deduplicate retries by event ID.
+- Queued group webhooks include available quote text and sender information. An optional media key lets receivers download attachments from the current message or its quote. Rotating keys invalidates the previous keys. Removing the webhook revokes access.
+
+### Changed
+
+- Relay defaults to delivering events up to 48 hours old. Use `relay --max-age` to set a window from one hour to seven days. Events outside that window are reported as delivery failures.
+- Relay persists a six-attempt automatic retry budget. Use `relay failures` to inspect retained failures and `relay replay <event-id>` to send the original signed event once to its still-authorized webhook.
+
+### Fixed
+
+- The updater defers a shared binary upgrade while Relay is delivering. It verifies the restarted service version and restores the previous binary after a failed or interrupted update. On macOS, it reloads the launchd job so the system checks the replacement binary's signing identity.
+
 ## [0.5.3] - 2026-12-09
 
 ### Added
