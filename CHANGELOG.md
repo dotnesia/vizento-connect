@@ -6,6 +6,12 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.8] - 2026-12-10
+
+### Fixed
+
+- Codex App Server and Claude can answer group questions that accompany a PNG or JPEG screenshot or reply to a message with one. Image context stays outside the coding session. If the connector cannot read a supported attachment, it tells the group how to retry.
+
 ## [0.5.7] - 2026-12-10
 
 ### Added
