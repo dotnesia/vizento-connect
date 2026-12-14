@@ -6,6 +6,14 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.9] - 2026-12-14
+
+### Fixed
+
+- Codex App Server and Claude group Q&A accept PNG, JPEG, WebP, and GIF images sent with a question or available in a quoted message. Photos compressed by Messenger to WebP are accepted.
+- Q&A using the OpenAI API sends images when the selected model supports visual input. Animated WebP and GIF are represented by their first frame. The connector removes image metadata before sending the visual preview.
+- Authorized Codex App Server tasks can read the same image formats and keep the original attachment available in the task folder.
+
 ## [0.5.8] - 2026-12-10
 
 ### Fixed
