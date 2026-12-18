@@ -6,6 +6,18 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.10] - 2026-12-18
+
+### Added
+
+- The optional Remote Assistance component is included in Connect installation packages for macOS, Windows x64, and Linux X11. It is off by default and requires approval in both the call and the local component before remote input is enabled.
+
+### Fixed
+
+- Claude MCP group Q&A automatically searches relevant tracked code and documentation in the Git repositories under the group's paired project folder, including workspaces containing multiple repositories. It stays isolated from the coding session and does not require work mode.
+- Automatic Q&A references are restricted to the paired route, skip private and credential-related sources, and respect explicit reference selections. A named route with conflicting live project folders does not provide automatic references.
+- Relay drains a backed-up webhook queue much faster while preserving event order.
+
 ## [0.5.9] - 2026-12-14
 
 ### Fixed
