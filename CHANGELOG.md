@@ -6,6 +6,21 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.11] - 2026-12-21
+
+### Added
+
+- Group Q&A can opt in to public Bayarans runtime capabilities for production, development, or both. The connector uses fixed read-only HTTPS GET endpoints, caches public flags, options and limits separately per environment for up to 60 seconds, and identifies the environment and retrieval time.
+- Optional per-group Bayarans business settings snapshots use a dedicated environment-bound read scope and credentials entered locally. Only explicitly selected sections are passed to isolated Q&A; credentials and service tokens stay local.
+
+- Siaga (standby, macOS, off by default): `vizento-connect siaga enable --allow <account-id>` lets a computer running Connect with a bot sign-in answer video calls from trusted accounts by itself and show its screen. Other callers, group calls, voice calls and a second call are neither answered nor declined. The settings live in a local file only; a separate capture helper does the screen capture and H.264 encoding, so Connect stays a single pure-Go binary.
+- Siaga remote control (macOS, off until set up): after the caller sends a 6-digit code from an authenticator app, a trusted caller can move the mouse and type over the call's data channel for up to 20 minutes. `vizento-connect siaga control setup` (typed in a terminal on this computer) creates the authenticator secret and prints an `otpauth://` link; `siaga control off` removes it and control is impossible without it. Five wrong codes end control for that session and lock all sessions for 60 seconds, and a code works only once. While the screen is viewed or controlled, a small always-on-top window shows who is connected with a Stop button (Esc also stops control); the indicator must be visible before the call is answered. Locking the computer or losing the indicator ends both sharing and control, with no automatic resume. Answers, control requests, codes (right or wrong) and the end of control are recorded in `siaga-audit.log` in the data folder, without secrets.
+- Siaga hardening: left click and screen-edge coordinates now reach the computer, and button releases and Stop are never dropped by rate limits. Wrong codes are counted across sessions and restarts with an increasing wait; after 15 without a success, control stays off until `siaga control unlock` (or a new `control setup`) is typed on the computer. A rejoin or a second device needs a new code. After Stop on the computer the caller is not answered for 15 minutes (`siaga allow add <id>` lifts this), and nothing is answered for 30 seconds after a session. A session ends if anyone else joins. The indicator cannot be moved. The audit log also records rejected callers, setting changes and why each session ended.
+
+### Fixed
+
+- Standby screen video is no longer blocked by waiting for the call data channel. Control status uses a single bounded sender during a session.
+
 ## [0.5.10] - 2026-12-18
 
 ### Added
