@@ -6,6 +6,14 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.12] - 2026-12-27
+
+### Fixed
+
+- A text status ("Diterima", "Diproses…") can no longer be edited once the server's edit window has passed. The outcome ("Selesai" or "Perlu ditinjau") is then sent as a new reply, so a long task no longer looks unfinished. Reaction statuses are not affected.
+- Group Q&A no longer treats a file as safe when its secret has a longer name, such as `JWT_SECRET = "..."` or an unquoted `DB_PASSWORD=...` line.
+- Windows Remote Assistance: the consent boxes now have "No" as the default button, so pressing Enter no longer approves.
+
 ## [0.5.11] - 2026-12-21
 
 ### Added
