@@ -6,6 +6,17 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.13] - 2026-12-27
+
+### Changed
+
+- `relay queue add` on a profile that is signed in as a bot or account now asks for `--ganti-mode-bot` the first time, because the queue stops the Relay from forwarding webhooks through that sign-in. `relay queue remove` of a webhook that is not in the profile no longer creates an empty queue list, which had the same effect.
+
+### Fixed
+
+- Siaga started while another session was reading messages now renews the sign-in itself once that session is gone, instead of silently no longer answering calls.
+- Group Q&A answers are prepared beside the reading of messages, so a slow answer or a member who keeps asking no longer delays other chats and tasks. At most eight questions wait at a time.
+
 ## [0.5.12] - 2026-12-27
 
 ### Fixed
