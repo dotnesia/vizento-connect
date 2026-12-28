@@ -6,6 +6,17 @@ All notable changes to Vizento Connect are written here. The format follows [Kee
 
 Nothing yet.
 
+## [0.5.14] - 2026-12-28
+
+### Fixed
+
+- macOS Remote Assistance: while the caller has control, Esc pressed by the computer's owner always ends the session; the caller can no longer mute it by sending Escape again and again.
+- Linux Remote Assistance: the consent boxes now have Cancel as the default button, so pressing Enter no longer approves (as on Windows).
+- `login --token` typed at a terminal no longer shows the token on screen.
+- A token the server refuses (revoked or expired) is no longer kept, so the warning that the sign-in is about to end shows again.
+- A group task held for review no longer blocks `codex stop`, `start`, `detach`, Setup of another group or a worker update. It stays held and is not run again; `detach` moves it to the queue's `held` folder so that no MCP session receives it.
+- Standby: stopping no longer hangs when a helper leaves a process behind that holds its output open.
+
 ## [0.5.13] - 2026-12-27
 
 ### Changed
